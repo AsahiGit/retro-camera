@@ -66,6 +66,9 @@ main{height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-
 .frame.f-cheki-square{background:#f8f6f0;padding:6% 7% 27%;border-radius:6px}
 .frame.f-cheki-wide{background:#f8f6f0;padding:4.5% 4.5% 17%;border-radius:6px}
 .frame.f-polaroid{background:#f3efe4;padding:6% 6% 29%;border-radius:4px}
+.frame.f-polaroid-go{background:#f6f3ea;padding:6% 7% 24%;border-radius:5px}
+.frame.f-kodak-card{background:#fbf7ec;padding:4.5% 3.5% 9%;border-radius:12px}
+.frame.f-kodak-card .memo{bottom:1.2%;font-size:clamp(11px,2.2vw,16px)}
 .frame .memo{position:absolute;left:6%;right:6%;bottom:4.5%;text-align:center;color:#3a372f;
   font-family:"Hiragino Maru Gothic ProN","Hiragino Sans",cursive;font-size:clamp(15px,3.4vw,24px);transform:rotate(-1.2deg);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none}
@@ -491,6 +494,34 @@ var MODELS=[
  p:P({out:[2400,1800],sat:1.1,con:1.08,bri:1.03,grain:.018,vig:.05,q:.95})},
 
 /* ---------- チェキ・フィルム ---------- */
+{id:"instax-mini12",cat:"film",name:"instax mini 12",year:2023,spec:"instax mini ・ 自動露出 ・ 画像62×46mm",
+ desc:"自動露出で明るく均一に仕上がる入門機。パステル寄りの色と白いminiフレームで、失敗しにくいチェキの写りです。",
+ tags:["自動露出","明るく均一","パステル","miniフレーム"],
+ p:P({ar:46/62,out:[920,1240],sat:.96,con:.92,bri:1.13,blur:.55,grain:.1,vig:.18,lift:.09,cast:[1.02,1.0,1.02],frame:"cheki-mini",q:.9})},
+{id:"instax-mini-evo",cat:"film",name:"instax mini Evo",year:2021,spec:"ハイブリッド ・ レンズ効果×フィルム効果 ・ mini",
+ desc:"レンズ効果とフィルム効果を組み合わせるハイブリッド機。ソフトフォーカスに強いヴィネット、モノクロ寄りのフィルム効果を重ねた写りにしています。",
+ tags:["ハイブリッド","ソフトフォーカス","ヴィネット","モノクロ寄り"],
+ p:P({ar:46/62,out:[920,1240],sat:.78,con:.98,bri:1.05,blur:.9,grain:.2,vig:.58,lift:.05,gray:.22,sep:.14,hal:.32,cast:[1.02,1.0,.96],frame:"cheki-mini",q:.9})},
+{id:"instax-mini41",cat:"film",name:"instax mini 41",year:2024,spec:"instax mini ・ クラシックデザイン ・ クローズアップ",
+ desc:"クラシックな見た目どおり、温かく濃い色味で影は深め。クローズアップや自撮りの近距離感に合う、締まったminiの写りです。",
+ tags:["クラシックな色味","温かい色","クローズアップ","miniフレーム"],
+ p:P({ar:46/62,out:[920,1240],sat:1.02,con:1.06,bri:1.04,blur:.45,grain:.18,vig:.32,lift:.03,cast:[1.06,1.0,.9],frame:"cheki-mini",q:.9})},
+{id:"instax-wide400",cat:"film",name:"instax WIDE 400",year:2024,spec:"instax WIDE ・ 画像99×62mm ・ ワイドフィルム",
+ desc:"通常のチェキの約2倍幅のワイドフィルム。明るく均一な露出で、集合写真や風景を横長の白フレームに大きく残せます。",
+ tags:["ワイドフィルム","横長フレーム","集合写真","明るく均一"],
+ p:P({ar:99/62,out:[1485,930],sat:.97,con:.95,bri:1.12,blur:.5,grain:.11,vig:.2,lift:.08,cast:[.99,1.02,.99],frame:"cheki-wide",q:.9})},
+{id:"instax-wide-evo",cat:"film",name:"instax WIDE Evo",year:2025,spec:"ハイブリッド ・ ワイドフィルム ・ レンズ／フィルム効果",
+ desc:"ワイドフィルム対応のハイブリッド機。横長フレームに、温かいフィルム効果とレンズのヴィネットを重ねた表現寄りの写りです。",
+ tags:["ワイドフィルム","ハイブリッド","フィルム効果","ヴィネット"],
+ p:P({ar:99/62,out:[1485,930],sat:.88,con:1.02,bri:1.06,blur:.8,grain:.22,vig:.55,lift:.05,sep:.1,hal:.28,cast:[1.05,1.0,.93],frame:"cheki-wide",q:.9})},
+{id:"polaroid-go2",cat:"film",name:"Polaroid Go Generation 2",year:2023,spec:"小型ポラロイド ・ 正方形フィルム ・ 白フレーム",
+ desc:"世界最小クラスのポラロイド。小さな正方形フィルムに、褪せて眠いレトロな発色と、にじむハイライトが残ります。",
+ tags:["正方形","小型フィルム","眠い発色","レトロ"],
+ p:P({ar:1,out:[900,900],sat:.74,con:.88,bri:1.08,blur:1.0,grain:.26,vig:.45,lift:.14,cast:[.97,1.01,1.03],frame:"polaroid-go",hal:.3,q:.9})},
+{id:"kodak-mini-shot3",cat:"film",name:"KODAK Mini Shot 3 Retro",year:0,spec:"カメラ＋プリンター ・ カード型プリント",
+ desc:"カメラとスマホプリンターを兼ねたレトロな1台。Kodakらしい黄色みのある暖色の発色を、カード型の薄い白フレームに収めます。",
+ tags:["Kodakイエロー","暖色","カード型フレーム","プリンター兼用"],
+ p:P({ar:86/54,out:[1290,810],sat:1.08,con:1.0,bri:1.07,blur:.35,grain:.08,vig:.16,lift:.04,sep:.08,cast:[1.1,1.02,.82],frame:"kodak-card",q:.92})},
 {id:"cheki-mini",cat:"film",name:"チェキ mini",year:1998,spec:"instax mini ・ 画像62×46mm ・ 白フレーム",
  desc:"白いフレームと、フラッシュでふわっと明るくなる肌。色はパステル寄りで、周辺はゆるく落ちます。",
  tags:["白フレーム","パステル","フラッシュ感"],
@@ -675,13 +706,16 @@ function selectModel(m){
   $("tglStamp").classList.toggle("on",stampOn());
   renderModels();applyPreview();centerChip(true);
 }
+/* frame padding as [side, top, bottom] fractions of the total frame width */
+var FRAME_PADS={"cheki-mini":[.075,.07,.36],"cheki-square":[.07,.06,.27],
+  "cheki-wide":[.045,.045,.17],"polaroid":[.06,.06,.29],
+  "polaroid-go":[.07,.06,.24],"kodak-card":[.035,.045,.09]};
 /* fit the viewfinder (incl. cheki frame padding) into the one-screen area */
 function fitFrame(){
   var wrap=$("frameWrap");if(!wrap||!wrap.clientHeight)return;
   var e=effParams(),totalAr=e.ar;
   if(e.frame&&state.frame){
-    var pads={"cheki-mini":[.075,.07,.36],"cheki-square":[.07,.06,.27],
-              "cheki-wide":[.045,.045,.17],"polaroid":[.06,.06,.29]}[e.frame];
+    var pads=FRAME_PADS[e.frame];
     var vfW=1-pads[0]*2;
     totalAr=1/(pads[1]+pads[2]+vfW/e.ar);
   }
@@ -973,14 +1007,14 @@ function processPhoto(){
 
   /* frame compose */
   if(e.frame&&state.frame){
-    var pads={"cheki-mini":[.075,.07,.36],"cheki-square":[.07,.06,.27],
-              "cheki-wide":[.045,.045,.17],"polaroid":[.06,.06,.29]}[e.frame];
+    var pads=FRAME_PADS[e.frame];
     var side=Math.round(W*pads[0]/(1-pads[0]*2)),top=Math.round(W*pads[1]/(1-pads[0]*2)),
         bottom=Math.round(W*pads[2]/(1-pads[0]*2));
     var fc=document.createElement("canvas");
     fc.width=W+side*2;fc.height=H+top+bottom;
     var fx=fc.getContext("2d");
-    fx.fillStyle=e.frame==="polaroid"?"#f3efe4":"#f8f6f0";fx.fillRect(0,0,fc.width,fc.height);
+    fx.fillStyle=e.frame==="polaroid"?"#f3efe4":e.frame==="polaroid-go"?"#f6f3ea":
+      e.frame==="kodak-card"?"#fbf7ec":"#f8f6f0";fx.fillRect(0,0,fc.width,fc.height);
     /* subtle paper shading */
     var pg=fx.createLinearGradient(0,0,fc.width,fc.height);
     pg.addColorStop(0,"rgba(255,255,255,.5)");pg.addColorStop(1,"rgba(120,110,90,.14)");
